@@ -20,20 +20,21 @@ One static `index.html` with inline CSS and vanilla JavaScript. No framework, no
 ```
 
 ## Colour kit
-
+ 
 | Role | Hex |
 |---|---|
-| Lime (background) | `#C6FA58` |
-| Surface | `#D6FC85` |
-| Raised | `#B3EA45` |
-| Line | `#8DC234` |
-| Muted | `#3D6A1C` |
-| Deep green (text) | `#15380A` |
-| Forest (About, footer) | `#244819` |
-| Sky — Robotics | `#5AA6E0` (text `#0F4C81`) |
-| Lilac — Poem | `#A3A4FB` (text `#3A3FA8`) |
-| Orange — Rap | `#EE8F3F` (text `#8A3D0A`) |
-| Yellow — Code | `#FFD426` (text `#6B5200`) |
+| Aqua Splash (base) | `#88CFD5` |
+| Foam (text boxes) | `#F6FDFD` |
+| Surface | `#B9E8EC` |
+| Raised | `#6CC4CD` |
+| Muted | `#1F5A66` |
+| Deep sea (text) | `#06303B` |
+| Trench (About, footer) | `#0B4654` |
+| Mist (text on trench) | `#BDF0F3` |
+| Kelp — Robotics | `#B8F27A` (text `#2F6410`) |
+| Flamingo — Poem | `#FF9EC4` (text `#A01F5A`) |
+| Coral — Rap | `#FF8552` (text `#9C3608`) |
+| Sun — Code | `#FFD23F` (text `#6B4F00`) |
 
 ## Links
 
