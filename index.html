@@ -34,6 +34,7 @@
 			--cur-ink: #8A3D0A;
 			--track-ink: var(--sky-ink);
 			--track: var(--sky);
+			--check: rgba(122, 74, 33, .24);
 			--rail: 80px;
 			--bar: 64px;
 			--display: "Fjalla One", "Arial Narrow", sans-serif;
@@ -56,7 +57,7 @@
 		body {
 			font-family: var(--body);
 			color: var(--text);
-			background: var(--ink);
+			background: conic-gradient(var(--check) 25%, transparent 0 50%, var(--check) 0 75%, transparent 0) 0 0 / 56px 56px var(--ink);
 			line-height: 1.6;
 			overflow-x: hidden;
 			-webkit-font-smoothing: antialiased
@@ -292,10 +293,31 @@
 			display: flex;
 			align-items: center;
 			gap: 28px;
-			padding: 0 clamp(16px, 4vw, 40px);
-			background: var(--ink);
+			padding: 0 clamp(16px, 4vw, 40px)
+		}
+
+		nav::before,
+		nav::after {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			top: 0;
+			left: 0;
+			background: var(--ink)
+		}
+
+		nav::before {
+			width: 100vw;
+			height: var(--bar);
 			border-bottom: 3px solid var(--text);
-			transition: width .45s cubic-bezier(.7, 0, .2, 1), height .45s cubic-bezier(.7, 0, .2, 1)
+			transition: width .5s cubic-bezier(.65, 0, .2, 1) .12s
+		}
+
+		nav::after {
+			width: var(--rail);
+			height: 0;
+			border-right: 3px solid var(--text);
+			transition: height .4s cubic-bezier(.65, 0, .2, 1)
 		}
 
 		.brand {
@@ -1372,6 +1394,179 @@
 			color: #15380A
 		}
 
+		.reach {
+			display: grid;
+			gap: 40px;
+			align-items: start;
+			margin-top: 44px
+		}
+
+		.pitch {
+			max-width: 400px;
+			font-size: 1.15rem;
+			color: var(--muted)
+		}
+
+		.letter {
+			--ink: #FDFDF2;
+			--text: #15380A;
+			--muted: #3D6A1C;
+			--line: #C9CFA6;
+			position: relative;
+			width: 100%;
+			max-width: 600px;
+			padding: 36px 30px 26px;
+			background: var(--ink);
+			color: var(--text);
+			border-radius: 6px;
+			box-shadow: 9px 9px 0 #15380A;
+			rotate: 1.5deg;
+			transition: rotate .3s
+		}
+
+		.letter:focus-within {
+			rotate: 0deg
+		}
+
+		.letter::before {
+			content: "";
+			position: absolute;
+			top: -15px;
+			left: 50%;
+			width: 130px;
+			height: 30px;
+			margin-left: -65px;
+			background: color-mix(in srgb, var(--orange) 88%, transparent);
+			clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 12.5%, 100% 25%, calc(100% - 5px) 37.5%, 100% 50%, calc(100% - 5px) 62.5%, 100% 75%, calc(100% - 5px) 87.5%, 100% 100%, 0 100%, 5px 87.5%, 0 75%, 5px 62.5%, 0 50%, 5px 37.5%, 0 25%, 5px 12.5%);
+			rotate: -3deg
+		}
+
+		.letter .post {
+			position: absolute;
+			top: 24px;
+			right: 24px;
+			width: 64px;
+			padding: 6px;
+			background: var(--yellow);
+			border: 2px dashed #15380A;
+			rotate: 6deg
+		}
+
+		.letter .post img {
+			display: block;
+			width: 100%
+		}
+
+		.letter h3 {
+			font-family: var(--display);
+			font-weight: 400;
+			font-size: 1.7rem;
+			letter-spacing: .03em;
+			text-transform: uppercase;
+			margin-bottom: 12px
+		}
+
+		.letter .say {
+			font-size: 1.15rem;
+			line-height: 2.4;
+			padding-right: 70px
+		}
+
+		.letter :is(input, select) {
+			font-family: var(--display);
+			font-size: 1.2rem;
+			line-height: 1.4;
+			color: #8A3D0A;
+			background: none;
+			border: 0;
+			border-bottom: 3px solid var(--text);
+			border-radius: 0;
+			padding: 0 6px 1px;
+			width: 9em;
+			max-width: 100%;
+			transition: background .2s, border-color .2s
+		}
+
+		.letter input[type=email] {
+			width: 13em
+		}
+
+		.letter select {
+			width: auto;
+			appearance: none;
+			padding-right: 24px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315380A' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 5px center / 12px
+		}
+
+		.letter textarea {
+			display: block;
+			width: 100%;
+			min-height: 150px;
+			margin-top: 14px;
+			padding: 0 4px;
+			font: inherit;
+			font-size: 1.05rem;
+			line-height: 30px;
+			color: var(--text);
+			border: 0;
+			border-radius: 0;
+			resize: vertical;
+			background: repeating-linear-gradient(transparent 0 28px, var(--line) 28px 30px) local
+		}
+
+		.letter ::placeholder {
+			color: #15380A;
+			opacity: .45
+		}
+
+		.letter :is(input, select, textarea):focus {
+			outline: 0;
+			border-color: var(--orange);
+			background-color: #FFD42644
+		}
+
+		.letter .row {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 14px 18px;
+			margin-top: 20px
+		}
+
+		.letter .btn:disabled {
+			opacity: .55
+		}
+
+		.letter-note {
+			flex: 1 1 180px;
+			font-size: .92rem;
+			line-height: 1.4;
+			color: var(--muted)
+		}
+
+		.sent-mark {
+			position: absolute;
+			right: 30px;
+			bottom: 84px;
+			padding: 0 16px 5px;
+			font-family: var(--display);
+			font-size: 2.8rem;
+			line-height: 1.2;
+			letter-spacing: .06em;
+			text-transform: uppercase;
+			color: #8A3D0A;
+			border: 4px solid currentColor;
+			border-radius: 10px;
+			rotate: -12deg;
+			opacity: 0;
+			pointer-events: none
+		}
+
+		.letter.sent .sent-mark {
+			opacity: .9;
+			animation: stamp .5s cubic-bezier(.2, 1.2, .4, 1)
+		}
+
 		footer .big em {
 			font-style: normal;
 			color: var(--orange)
@@ -1595,7 +1790,7 @@
 			color: var(--text)
 		}
 
-		.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .about-grid p) {
+		.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .about-grid p) {
 			opacity: 0
 		}
 
@@ -1623,6 +1818,10 @@
 		.reveal.in .tab {
 			animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) backwards;
 			animation-delay: calc(.35s + var(--i) * .08s)
+		}
+
+		.reveal.in .letter {
+			animation: stick .6s cubic-bezier(.2, 1.3, .4, 1) .4s backwards
 		}
 
 		.reveal.in .hello {
@@ -1725,9 +1924,17 @@
 				height: 100%;
 				flex-direction: column;
 				padding: 22px 0;
-				gap: 0;
-				border-bottom: 0;
-				border-right: 3px solid var(--text)
+				gap: 0
+			}
+
+			body.scrolled nav::before {
+				width: 0;
+				transition: width .45s cubic-bezier(.65, 0, .2, 1)
+			}
+
+			body.scrolled nav::after {
+				height: 100vh;
+				transition: height .5s cubic-bezier(.65, 0, .2, 1) .12s
 			}
 
 			body.scrolled .links {
@@ -1844,6 +2051,10 @@
 				font-size: 1.8rem
 			}
 
+			.reach {
+				grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr)
+			}
+
 			#home .wrap {
 				max-width: none
 			}
@@ -1885,6 +2096,21 @@
 				grid-template-columns: 1fr
 			}
 
+			.letter {
+				padding: 34px 22px 24px
+			}
+
+			.letter .post {
+				top: 16px;
+				right: 16px;
+				width: 50px;
+				padding: 5px
+			}
+
+			.letter .say {
+				padding-right: 0
+			}
+
 			.fcols {
 				grid-template-columns: 1fr 1fr;
 				gap: 36px
@@ -1908,7 +2134,7 @@
 				transition: none !important
 			}
 
-			.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .about-grid p) {
+			.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .about-grid p) {
 				opacity: 1
 			}
 		}
@@ -2147,14 +2373,43 @@
 
 	<footer class="reveal">
 		<p class="big">Let's make<br>something <em>loud.</em></p>
-		<a class="mail" href="mailto:giahungvngl@gmail.com">giahungvngl@gmail.com</a>
-		<a class="hello" href="mailto:giahungvngl@gmail.com" aria-label="Email Hung">
-			<svg viewBox="-52 -52 104 104" aria-hidden="true">
-				<polygon
-					points="50.0,0.0 39.0,8.9 45.0,21.7 31.3,24.9 31.2,39.1 17.4,36.0 11.1,48.7 0.0,40.0 -11.1,48.7 -17.4,36.0 -31.2,39.1 -31.3,24.9 -45.0,21.7 -39.0,8.9 -50.0,0.0 -39.0,-8.9 -45.0,-21.7 -31.3,-24.9 -31.2,-39.1 -17.4,-36.0 -11.1,-48.7 -0.0,-40.0 11.1,-48.7 17.4,-36.0 31.2,-39.1 31.3,-24.9 45.0,-21.7 39.0,-8.9" />
-			</svg>
-			<span>Say hi</span>
-		</a>
+		<div class="reach">
+			<div>
+				<p class="pitch">Booking a show, publishing a poem, coaching a team or building something? Fill in the card
+					and it lands in my inbox.</p>
+				<a class="mail" href="mailto:giahungvngl@gmail.com">giahungvngl@gmail.com</a>
+				<a class="hello" href="mailto:giahungvngl@gmail.com" aria-label="Email Hung">
+					<svg viewBox="-52 -52 104 104" aria-hidden="true">
+						<polygon
+							points="50.0,0.0 39.0,8.9 45.0,21.7 31.3,24.9 31.2,39.1 17.4,36.0 11.1,48.7 0.0,40.0 -11.1,48.7 -17.4,36.0 -31.2,39.1 -31.3,24.9 -45.0,21.7 -39.0,8.9 -50.0,0.0 -39.0,-8.9 -45.0,-21.7 -31.3,-24.9 -31.2,-39.1 -17.4,-36.0 -11.1,-48.7 -0.0,-40.0 11.1,-48.7 17.4,-36.0 31.2,-39.1 31.3,-24.9 45.0,-21.7 39.0,-8.9" />
+					</svg>
+					<span>Say hi</span>
+				</a>
+			</div>
+			<form class="letter" action="https://api.web3forms.com/submit" method="POST">
+				<input type="hidden" name="access_key" value="1878b73d-8571-4532-9d18-aa659dbfc1e6">
+				<input type="hidden" name="subject" value="New message from the portfolio">
+				<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+				<span class="post" aria-hidden="true"><img src="images/logo.svg" alt=""></span>
+				<h3>To: Hung</h3>
+				<p class="say">Hi Hung, I'm <input type="text" name="name" placeholder="your name" aria-label="Your name"
+						autocomplete="name" required> and I'd like to talk about <select name="topic" aria-label="Topic">
+						<option>a rap show or feature</option>
+						<option>poetry or a book</option>
+						<option>robotics coaching</option>
+						<option>a code project</option>
+						<option>something else</option>
+					</select>. You can reach me at <input type="email" name="email" placeholder="your email"
+						aria-label="Your email" autocomplete="email" required>.</p>
+				<textarea name="message" rows="5" placeholder="Tell me a bit more…" aria-label="Message"
+					required></textarea>
+				<div class="row">
+					<button class="btn solid" type="submit">Send it</button>
+					<p class="letter-note" role="status"></p>
+				</div>
+				<span class="sent-mark" aria-hidden="true">Sent</span>
+			</form>
+		</div>
 		<div class="fcols">
 			<div>
 				<h4>Navigate</h4>
@@ -2435,11 +2690,51 @@
 		});
 		document.addEventListener('click', e => { if (!e.target.closest('.has-pop')) $('.has-pop').classList.remove('open') });
 
+		const letter = $('.letter'), letterNote = $('.letter-note');
+		letter.addEventListener('submit', async e => {
+			e.preventDefault();
+			const btn = $('button', letter);
+			btn.disabled = true;
+			letter.classList.remove('sent');
+			letterNote.textContent = 'Sending…';
+			try {
+				const res = await fetch(letter.action, { method: 'POST', body: new FormData(letter) });
+				const data = await res.json();
+				if (!data.success) throw new Error(data.message);
+				letter.reset();
+				letter.classList.add('sent');
+				letterNote.textContent = 'Sent. I will reply by email.';
+			} catch {
+				letterNote.textContent = 'That did not send. Try again, or email giahungvngl@gmail.com.';
+			} finally {
+				btn.disabled = false;
+			}
+		});
+		letter.addEventListener('input', () => { letter.classList.remove('sent'); letterNote.textContent = ''; });
+
 		const fill = $('.index .bar i');
+		function setScrolled(on) {
+			const body = document.body;
+			if (body.classList.contains('scrolled') === on) return;
+			const parts = reduce || innerWidth < 861 ? [] : $$('nav .brand, nav .links > li > a, nav .caret, nav .social a');
+			const from = parts.map(el => {
+				const b = el.getBoundingClientRect();
+				el.getAnimations().forEach(a => a.cancel());
+				return b;
+			});
+			body.classList.toggle('scrolled', on);
+			parts.forEach((el, i) => {
+				const a = from[i], b = el.getBoundingClientRect();
+				const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
+				const link = el.matches('.links a'), caret = el.matches('.caret');
+				const turn = link ? (on ? [270, 180] : [-90, 0]) : caret ? (on ? [0, -90] : [-90, 0]) : [0, 0];
+				el.animate({ transform: [`translate(${dx}px, ${dy}px) rotate(${turn[0]}deg)`, `translate(0, 0) rotate(${turn[1]}deg)`] }, { duration: 620, easing: 'cubic-bezier(.65, 0, .2, 1)' });
+			});
+		}
 		function onScroll() {
 			introFrame();
 			root.style.setProperty('--mq', scrollY * .35 + 'px');
-			document.body.classList.toggle('scrolled', scrollY > introLen() + 60);
+			setScrolled(scrollY > introLen() + 60);
 			const max = root.scrollHeight - innerHeight;
 			fill.style.height = (max > 0 ? Math.min(1, scrollY / max) * 100 : 0) + '%';
 		}
@@ -2474,7 +2769,7 @@
 			addEventListener('pointermove', e => {
 				x = e.clientX; y = e.clientY;
 				root.classList.remove('cur-out');
-				root.classList.toggle('on-dark', !introDone || !!e.target.closest('#about, footer'));
+				root.classList.toggle('on-dark', !introDone || (!!e.target.closest('#about, footer') && !e.target.closest('.letter')));
 				place(dot, x, y); place(glow, x, y);
 				root.style.setProperty('--px', (x / innerWidth * 2 - 1).toFixed(3));
 				root.style.setProperty('--py', (y / innerHeight * 2 - 1).toFixed(3));
