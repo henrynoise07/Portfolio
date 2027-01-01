@@ -9,7 +9,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
-		href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Lora:ital,wght@0,400;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
 		rel="stylesheet">
 	<style>
 		:root {
@@ -40,6 +40,7 @@
 			--display: "Fjalla One", "Arial Narrow", sans-serif;
 			--body: "Instrument Sans", system-ui, sans-serif;
 			--mono: "JetBrains Mono", ui-monospace, monospace;
+			--poem: "Lora", Georgia, serif;
 			color-scheme: light;
 		}
 
@@ -866,7 +867,8 @@
 		}
 
 		#about h2,
-		#career h2 {
+		#career h2,
+		#poems h2 {
 			font-size: clamp(3rem, 8.5vw, 7.6rem);
 			line-height: .98;
 			text-transform: uppercase;
@@ -1235,6 +1237,157 @@
 
 		.shot.missing span {
 			text-align: center
+		}
+
+		.poems {
+			display: grid;
+			gap: 30px;
+			align-items: start
+		}
+
+		.poem-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px
+		}
+
+		.poem-pick {
+			padding: 9px 16px 11px;
+			text-align: left;
+			font-family: var(--display);
+			font-size: 1.1rem;
+			line-height: 1.25;
+			letter-spacing: .02em;
+			color: var(--text);
+			background: var(--paper);
+			border: 2px solid var(--text);
+			border-radius: 10px;
+			transition: rotate .2s, box-shadow .2s, background .2s
+		}
+
+		.poem-pick small {
+			display: block;
+			margin-top: 3px;
+			font-family: var(--mono);
+			font-size: .64rem;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+			color: var(--muted)
+		}
+
+		.poem-pick:hover {
+			background: var(--surface)
+		}
+
+		.poem-pick[aria-selected=true] {
+			background: var(--flamingo);
+			box-shadow: 4px 4px 0 var(--text);
+			rotate: -1.5deg
+		}
+
+		.sheet {
+			position: relative;
+			width: 100%;
+			max-width: 640px;
+			padding: 48px 44px 30px;
+			background: var(--paper);
+			border: 2px solid var(--text);
+			border-radius: 6px;
+			box-shadow: 9px 9px 0 var(--text);
+			rotate: -1deg
+		}
+
+		.sheet::before {
+			content: "";
+			position: absolute;
+			top: -15px;
+			left: 50%;
+			width: 130px;
+			height: 30px;
+			margin-left: -65px;
+			background: color-mix(in srgb, var(--flamingo) 88%, transparent);
+			clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 12.5%, 100% 25%, calc(100% - 5px) 37.5%, 100% 50%, calc(100% - 5px) 62.5%, 100% 75%, calc(100% - 5px) 87.5%, 100% 100%, 0 100%, 5px 87.5%, 0 75%, 5px 62.5%, 0 50%, 5px 37.5%, 0 25%, 5px 12.5%);
+			rotate: 2deg
+		}
+
+		.sheet h3 {
+			font-family: var(--display);
+			font-weight: 400;
+			font-size: 2.1rem;
+			line-height: 1.2;
+			letter-spacing: .01em
+		}
+
+		.sheet .from {
+			margin: 6px 0 26px;
+			font-family: var(--mono);
+			font-size: .72rem;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+			color: var(--flamingo-ink)
+		}
+
+		.verse {
+			font-family: var(--poem);
+			font-style: italic;
+			font-size: 1.28rem;
+			line-height: 1.95
+		}
+
+		.verse span {
+			display: block;
+			min-height: 1.1em;
+			padding-left: 1.2em;
+			text-indent: -1.2em;
+			animation: verse .6s both;
+			animation-delay: calc(.25s + var(--i) * .11s)
+		}
+
+		.sheet .sign {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 14px;
+			margin-top: 28px
+		}
+
+		.sheet .sign b {
+			font-family: var(--display);
+			font-weight: 400;
+			font-size: 1.4rem;
+			line-height: 1;
+			padding: .14em .55em .2em;
+			background: var(--flamingo);
+			rotate: -2deg;
+			clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 12.5%, 100% 25%, calc(100% - 5px) 37.5%, 100% 50%, calc(100% - 5px) 62.5%, 100% 75%, calc(100% - 5px) 87.5%, 100% 100%, 0 100%, 5px 87.5%, 0 75%, 5px 62.5%, 0 50%, 5px 37.5%, 0 25%, 5px 12.5%)
+		}
+
+		.pager {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-family: var(--mono);
+			font-size: .74rem;
+			letter-spacing: .1em;
+			color: var(--muted)
+		}
+
+		.pager button {
+			width: 40px;
+			height: 40px;
+			font-size: 1.05rem;
+			color: var(--text);
+			background: var(--ink);
+			border: 2px solid var(--text);
+			border-radius: 10px;
+			box-shadow: 3px 3px 0 var(--text);
+			transition: translate .15s, box-shadow .15s
+		}
+
+		.pager button:hover {
+			translate: 2px 2px;
+			box-shadow: 1px 1px 0 var(--text)
 		}
 
 		#light {
@@ -1819,7 +1972,7 @@
 			color: var(--text)
 		}
 
-		.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .about-grid p) {
+		.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .sheet, .poem-pick, .about-grid p) {
 			opacity: 0
 		}
 
@@ -1847,6 +2000,19 @@
 		.reveal.in .tab {
 			animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) backwards;
 			animation-delay: calc(.35s + var(--i) * .08s)
+		}
+
+		.reveal.in .poem-pick {
+			animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) backwards;
+			animation-delay: calc(.3s + var(--i) * .08s)
+		}
+
+		.reveal.in .sheet {
+			animation: stick .6s cubic-bezier(.2, 1.3, .4, 1) .4s backwards
+		}
+
+		.reveal.in .sheet.turn {
+			animation: turn .5s cubic-bezier(.2, 1.2, .4, 1)
 		}
 
 		.reveal.in .letter {
@@ -1898,6 +2064,22 @@
 				translate: 0 46px;
 				rotate: 12deg;
 				scale: .9
+			}
+		}
+
+		@keyframes turn {
+			from {
+				opacity: 0;
+				translate: 46px 8px;
+				rotate: 7deg
+			}
+		}
+
+		@keyframes verse {
+			from {
+				opacity: 0;
+				translate: 0 10px;
+				filter: blur(3px)
 			}
 		}
 
@@ -2084,6 +2266,14 @@
 				grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr)
 			}
 
+			.poems {
+				grid-template-columns: minmax(190px, .42fr) minmax(0, 1fr)
+			}
+
+			.poem-list {
+				flex-direction: column
+			}
+
 			#home .wrap {
 				max-width: none
 			}
@@ -2116,8 +2306,12 @@
 				padding-bottom: 110px
 			}
 
+			.links {
+				gap: 2px
+			}
+
 			.links a {
-				padding: 5px 8px 7px;
+				padding: 5px 7px 7px;
 				font-size: .95rem
 			}
 
@@ -2127,6 +2321,14 @@
 
 			.letter {
 				padding: 34px 22px 24px
+			}
+
+			.sheet {
+				padding: 42px 24px 26px
+			}
+
+			.verse {
+				font-size: 1.14rem
 			}
 
 			.letter .post {
@@ -2151,6 +2353,19 @@
 			}
 		}
 
+		@media (max-width:420px) {
+			nav {
+				gap: 4px;
+				padding: 0 10px
+			}
+
+			.links a {
+				padding: 5px 5px 7px;
+				font-size: .86rem;
+				letter-spacing: .03em
+			}
+		}
+
 		@media (prefers-reduced-motion:reduce) {
 			html {
 				scroll-behavior: auto
@@ -2163,7 +2378,7 @@
 				transition: none !important
 			}
 
-			.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .about-grid p) {
+			.reveal:not(.in) :is(.tag, h2, .fact, .tab, .big, .hello, .letter, .sheet, .poem-pick, .about-grid p) {
 				opacity: 1
 			}
 		}
@@ -2236,6 +2451,7 @@
 					<button data-track="code" style="--c:var(--sun);--ct:var(--sun-ink)">Code</button>
 				</div>
 			</li>
+			<li><a href="#poems" data-go="poems">Poems</a></li>
 		</ul>
 		<div class="social">
 			<a href="https://github.com/henrynoise07" target="_blank" rel="noopener" aria-label="GitHub"><svg>
@@ -2271,6 +2487,7 @@
 					<button data-track="code" style="--c:var(--sun);--ct:var(--sun-ink)">Code</button>
 				</div>
 			</li>
+			<li><a href="#poems" data-go="poems"><b>04</b>Poems</a></li>
 		</ol>
 	</aside>
 
@@ -2399,6 +2616,29 @@
 				<div class="gallery"></div>
 			</div>
 		</section>
+
+		<section id="poems">
+			<div class="wrap reveal">
+				<p class="tag">Poems</p>
+				<h2>Read a few.</h2>
+				<div class="poems">
+					<div class="poem-list" role="tablist" aria-label="Poems"></div>
+					<article class="sheet" aria-live="polite">
+						<h3 lang="vi"></h3>
+						<p class="from" lang="vi"></p>
+						<div class="verse" lang="vi"></div>
+						<div class="sign">
+							<b>Wvin.</b>
+							<div class="pager">
+								<button type="button" data-step="-1" aria-label="Previous poem">←</button>
+								<span></span>
+								<button type="button" data-step="1" aria-label="Next poem">→</button>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
 	</main>
 
 	<footer class="reveal">
@@ -2447,6 +2687,7 @@
 					<li><a href="#home" data-go="home">Home</a></li>
 					<li><a href="#about" data-go="about">About</a></li>
 					<li><a href="#career" data-go="career">Career</a></li>
+					<li><a href="#poems" data-go="poems">Poems</a></li>
 				</ul>
 			</div>
 			<div>
@@ -2545,6 +2786,7 @@
 		uniform vec2 r;
 		uniform float t;
 		uniform float s;
+		uniform vec3 m[12];
 		float net(vec2 p, float k) {
 			float a = 0.;
 			for (int i = 0; i < 3; i++) {
@@ -2557,7 +2799,21 @@
 			return a / 3.;
 		}
 		void main() {
-			vec2 uv = (gl_FragCoord.xy - .5 * r) / r.y;
+			vec2 q = (gl_FragCoord.xy - .5 * r) / r.y;
+			vec2 push = vec2(0.);
+			float glint = 0.;
+			for (int i = 0; i < 12; i++) {
+				float age = t - m[i].z;
+				if (age > 0. && age < 1.6) {
+					vec2 d = q - m[i].xy;
+					float l = length(d);
+					float w = l - age * .28;
+					float ring = sin(w * 55.) * exp(-w * w * 110.) * (1. - age / 1.6);
+					push += d / (l + .001) * ring;
+					glint += ring;
+				}
+			}
+			vec2 uv = q + push * .03;
 			uv.y -= s;
 			vec2 w = .05 * vec2(sin(uv.y * 5. + t * .8) + sin(uv.x * 3. - t * .5), cos(uv.x * 4. + t * .7) + cos(uv.y * 3.5 + t * .4));
 			float c = min(net(uv * 3.2 + w * 3., 0.), net(uv * 3.9 - w * 2. + 7., 2.4)) * 2.2 + .25 * net(uv * 2.3 + 1.7, 5.);
@@ -2567,6 +2823,7 @@
 			vec3 col = mix(vec3(.60, .86, .88), vec3(.33, .74, .80), depth);
 			col = mix(col, col * vec3(.80, .90, .92), grout * .55);
 			col += vec3(.85, 1., 1.) * c * .32;
+			col += vec3(.9, 1., 1.) * clamp(glint, -1., 1.) * .16;
 			gl_FragColor = vec4(col, 1.);
 		}
 	</script>
@@ -2612,6 +2869,11 @@
 				]
 			}
 		};
+
+		const poems = [
+			{ title: 'Tên bài thơ thứ nhất', from: 'Vạn tiếng lòng vang vọng tiếng nàng · 2023', lines: ['Thay dòng này bằng câu thơ của bạn', 'Mỗi dòng là một phần tử trong danh sách', '', 'Chuỗi rỗng tạo ra một khổ thơ mới', 'Dòng cuối cùng của bài thơ'] },
+			{ title: 'Tên bài thơ thứ hai', from: 'Yêu · 2026', lines: ['Thay dòng này bằng câu thơ của bạn', 'Dòng cuối cùng của bài thơ'] }
+		];
 
 		const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 		const root = document.documentElement, timeline = $('.timeline'), gallery = $('.gallery'), light = $('#light');
@@ -2720,6 +2982,24 @@
 			renderGallery();
 		}
 
+		const sheet = $('.sheet'), poemList = $('.poem-list');
+		let poemAt = 0;
+		function showPoem(i, turn) {
+			poemAt = (i + poems.length) % poems.length;
+			const p = poems[poemAt];
+			$('h3', sheet).textContent = p.title;
+			$('.from', sheet).textContent = p.from || '';
+			$('.verse', sheet).innerHTML = p.lines.map((l, k) => `<span style="--i:${k}">${l}</span>`).join('');
+			$('.pager span', sheet).textContent = `${poemAt + 1} / ${poems.length}`;
+			$$('.poem-pick').forEach((b, k) => b.setAttribute('aria-selected', k === poemAt));
+			sheet.classList.remove('turn');
+			if (turn) { void sheet.offsetWidth; sheet.classList.add('turn'); }
+		}
+		poemList.innerHTML = poems.map((p, i) => `<button class="poem-pick" role="tab" style="--i:${i}" data-poem="${i}" lang="vi">${p.title}${p.from ? `<small>${p.from}</small>` : ''}</button>`).join('');
+		poemList.addEventListener('click', e => { const b = e.target.closest('.poem-pick'); if (b) showPoem(+b.dataset.poem, true); });
+		$$('.pager button').forEach(b => b.addEventListener('click', () => showPoem(poemAt + +b.dataset.step, true)));
+		showPoem(0);
+
 		$$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.go) }));
 		$$('[data-track]').forEach(b => b.addEventListener('click', () => {
 			show(b.dataset.track);
@@ -2768,14 +3048,23 @@
 			gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 			gl.enableVertexAttribArray(0);
 			gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-			const uR = gl.getUniformLocation(seaProgram, 'r'), uT = gl.getUniformLocation(seaProgram, 't'), uS = gl.getUniformLocation(seaProgram, 's');
-			let lastFrame = -100;
+			const uR = gl.getUniformLocation(seaProgram, 'r'), uT = gl.getUniformLocation(seaProgram, 't'), uS = gl.getUniformLocation(seaProgram, 's'), uM = gl.getUniformLocation(seaProgram, 'm');
+			const drops = new Float32Array(36).fill(-10);
+			let lastFrame = -100, dropAt = 0, dropX = -1e3, dropY = -1e3;
+			const drop = e => {
+				if (e.type === 'pointermove' && Math.hypot(e.clientX - dropX, e.clientY - dropY) < 100) return;
+				dropX = e.clientX; dropY = e.clientY;
+				drops.set([(dropX / innerWidth - .5) * innerWidth / innerHeight, .5 - dropY / innerHeight, performance.now() / 1000 % 600], dropAt * 3);
+				dropAt = (dropAt + 1) % 12;
+			};
+			if (!reduce) { addEventListener('pointermove', drop, { passive: true }); addEventListener('pointerdown', drop, { passive: true }); }
 			const frame = now => {
 				if (!document.hidden && now - lastFrame > 32) {
 					lastFrame = now;
 					gl.uniform2f(uR, sea.width, sea.height);
 					gl.uniform1f(uT, now / 1000 % 600);
 					gl.uniform1f(uS, scrollY / innerHeight * .25);
+					gl.uniform3fv(uM, drops);
 					gl.drawArrays(gl.TRIANGLES, 0, 3);
 				}
 				if (!reduce) requestAnimationFrame(frame);
